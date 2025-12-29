@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>दृष्टि खबर - सत्य, तथ्य र निष्पक्ष समाचार</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Mukta', sans-serif;
+      }
+      
+      @keyframes marquee {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      
+      .animate-marquee {
+        display: inline-block;
+        white-space: nowrap;
+        animation: marquee 25s linear infinite;
+      }
+
+      .animate-marquee:hover {
+        animation-play-state: paused;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+    <!-- Firebase Global Script Strategy (Single Point of Truth) -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+      import * as authExports from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+      import * as firestoreExports from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+      // Configuration for dristi-khabar
+      const firebaseConfig = {
+        apiKey: "AIzaSyBFrJOmRsuP7WwSb1oD1fYSYvBcDJVSNfQ",
+        authDomain: "dristi-khabar.firebaseapp.com",
+        projectId: "dristi-khabar",
+        storageBucket: "dristi-khabar.firebasestorage.app",
+        messagingSenderId: "905774533816",
+        appId: "1:905774533816:web:bfaf49a1b3bf744f88384d"
+      };
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        window.fbAuth = authExports.getAuth(app);
+        window.fbDb = firestoreExports.getFirestore(app);
+        
+        // Enable Offline Persistence to solve "client is offline" errors
+        firestoreExports.enableIndexedDbPersistence(window.fbDb).catch((err) => {
+            if (err.code == 'failed-precondition') {
+                console.warn("Persistence failed: multiple tabs open");
+            } else if (err.code == 'unimplemented') {
+                console.warn("Persistence failed: browser doesn't support it");
+            }
+        });
+
+        window.fbAuthMethods = authExports;
+        window.fbFirestoreMethods = firestoreExports;
+        console.log("Firebase Global Strategy: Registered Successfully");
+      } catch (e) {
+        console.error("Firebase Initialization Failed:", e);
+        window.fbInitError = e.message;
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-50 text-gray-900">
+    <div id="root"></div>
+  </body>
+</html>

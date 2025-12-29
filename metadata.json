@@ -1,0 +1,8 @@
+{
+  "name": "दृष्टि खबर (Drishti Khabar)connected3",
+  "description": "एक आधुनिक नेपाली न्युज पोर्टल। Bikram Sambat integration, AI-powered news rewriting, and professional admin panel.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
